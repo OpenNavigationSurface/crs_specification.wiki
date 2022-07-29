@@ -2,7 +2,7 @@
 
 1. Introductions (Andre, Weston and Glen)
 2. Discussion of how to collaborate - Use Github
-3. Next meetings - next week on 2022-08-05 at 0800 on Google Meet
+3. Next meetings - next week on 2022-08-05 at 0800 on Google Meet.  Follow on meetings will be in September.
 4. Begin Discussion of problem - Stated issue is how to store CRS(s) in BAG, but the real issue is how to store the information to support transformations to other CRS to support downstream work (such as NOAA/OCS/NBS project).
 5. Supporting transformations is a larger issue that is not generally solved, especially for vertical datums.  This is a current challenge for the industry as higher accuracy becomes a requirement. 
 6. Could EGM2008 could be helpful?
