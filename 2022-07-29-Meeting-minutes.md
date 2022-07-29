@@ -16,6 +16,7 @@
 14. DerivedCRS would not work in NOAA’s vertical datum description because it is not a conversion, it is transformation
 15. Discussing https://docs.opengeospatial.org/is/18-010r7/18-010r7.html#145
 16. Investigate a current BAG XML using [BAG Explorer](https://www.hydroffice.org/bag/main).
+17. Discussion of Action Items and end of meeting.
 
 
 Action items
