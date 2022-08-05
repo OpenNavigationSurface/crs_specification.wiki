@@ -11,6 +11,14 @@ Agenda
 
     2.2 The example provided is based on a PROJ string.  Should this be converted to a concatenated coordinate operation for generality?
 
+    2.3 Would a BoundCRS be better if not compound?
+
+        2.3.1 There will be a need to support more sophisticated transformations.  Just focusing on the current case does not address larger issue of supporting transformations.
+
+    2.4 Should we require EPSG transformations operations to facilitate use?
+
+        2.4.1 
+
 3. DerivedCRS as a solution - PROJ mailing list thread "Derived Vertical CRS"
 
     3.1 Based on our understanding of a DerivedCRS, this is for making different versions of the same datums and so is not applicable for the case provided (see Andre's response on PROJ mailing list).
