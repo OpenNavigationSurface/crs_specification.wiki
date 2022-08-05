@@ -1,4 +1,5 @@
-Agenda
+2022-05-05 0800 ET on Google Meet
+
 1. Action Items from previous discussion
 
     1.1 Make repo, add notes, links, and examples (xml, kinds of transformations NOAA wants to store as part of CRS) - Done
