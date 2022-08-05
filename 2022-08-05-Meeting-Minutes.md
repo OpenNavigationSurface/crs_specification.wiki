@@ -29,3 +29,5 @@
    6.1 Set next meeting (September) - Glen
 
    6.2 Provide examples of various solutions and approaches for next discussion - All should have the ability to commit to the repo
+
+   6.3 Complete confirmation of CRS usage by BAG library, and that it is on the client to properly handle what the passed in / out
