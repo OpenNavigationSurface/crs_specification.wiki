@@ -12,7 +12,7 @@
 
     2.2 The example provided is based on a PROJ string.  Should this be converted to a concatenated coordinate operation for generality?
 
-    2.3 Would a BoundCRS be better if not compound? There will be a need to support more sophisticated 4D transformations.  Just focusing on the current case does not address larger issue of supporting transformations. (Example that would fit in the vertical part of the BAG xml created in repo examples).
+    2.3 Would a BoundCRS be better if not compound? There will be a need to support more sophisticated 4D transformations.  Just focusing on the current case does not address larger issue of supporting transformations. (Example that would fit in the vertical part of the BAG xml created in repo examples)[https://github.com/OpenNavigationSurface/crs_specification/blob/main/examples/boundcrs_vertical.py].
 
     2.4 Should we recommend EPSG transformations operations to facilitate use? This helps with interoperability, but does not work with PROJ strings.
 
