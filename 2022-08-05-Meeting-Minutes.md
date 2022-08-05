@@ -6,7 +6,7 @@
 
     1.2 Confirm BAG lib operation with the CRS fields as they exist - In work
 
-2. BoundCRS as a solution - example in repo examples in section 2.
+2. BoundCRS as a solution - [example in repo](https://github.com/OpenNavigationSurface/crs_specification/blob/main/examples/boundcrs_compound.py).
 
     2.1 [Abridged Transformation](https://docs.opengeospatial.org/is/18-010r7/18-010r7.html#151) - Appears to "work" the the example provided by NOAA/OCS for creating a BoundCRS.  Making this operational has not been tested yet, but at least contains the components to carry the desired information.
 
