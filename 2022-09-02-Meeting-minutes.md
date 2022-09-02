@@ -1,6 +1,6 @@
 Attendees: Weston, Jack, Chris, Glen
 
-We discussed our responses to the assigned Goals and questions and started to summarize in our recommendations.  These were the notes from this round.
+We discussed our responses to the assigned [goals and questions](https://github.com/OpenNavigationSurface/crs_specification/wiki) and started to summarize in our recommendations.  These were the notes from this round.
 
 Goals and Guidance:
 
