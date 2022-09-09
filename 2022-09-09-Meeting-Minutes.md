@@ -1,6 +1,6 @@
 Attendees: Andre, Jack, Chris, Glen
 
-Action items:
+### Action items:
 
 - Can you put a [concatenated operation](https://docs.opengeospatial.org/is/18-010r7/18-010r7.html#145) into a BoundCRS?  Andre will ping Proj mailing list to see if anyone knows.
 - BAG is specified as meters for the vertical unit?  Glen will check.
@@ -8,7 +8,7 @@ Action items:
 - Confirm Geographic CRS is okay in the BAG. Glen
 - Convert recommendations outline to full recommendations draft. Glen
 
-Outline of recommendations:
+### Outline of recommendations:
 
 1. [Problem statement](https://github.com/OpenNavigationSurface/crs_specification/blob/main/docs/2022-05-19_ONSWG_VerticalDatumSpecification.docx) from original position paper from last ONSWG meeting
 
