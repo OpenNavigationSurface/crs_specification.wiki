@@ -4,8 +4,10 @@ Attendees: Andre, Jack, Chris, Glen
 
 - Can you put a [concatenated operation](https://docs.opengeospatial.org/is/18-010r7/18-010r7.html#145) into a BoundCRS?  Andre will ping Proj mailing list to see if anyone knows.
 - BAG is specified as meters for the vertical unit?  Glen will check.
+    - [Confirmed](https://github.com/OpenNavigationSurface/BAG/wiki/FSD-AxiomaticDefs#units)
 - Test use of BoundCRS with GDAL. Glen will test.
 - Confirm Geographic CRS is okay in the BAG. Glen
+    - [Confirmed](https://github.com/OpenNavigationSurface/BAG/wiki/FSD-AxiomaticDefs#units)
 - Convert recommendations outline to full recommendations draft. Glen
 
 ### Outline of recommendations:
