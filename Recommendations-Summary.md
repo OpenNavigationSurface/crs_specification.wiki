@@ -8,18 +8,22 @@ The vertical part of coordinate reference systems has often been secondary to th
 The sub-working group for vertical coordinate reference systems was tasked with finding a solution that exists in current standards to facilitate use of the BAG (ONSWG Meeting minutes 2022-06-09) after a decision could not be made to address the concerns raised in the position paper (Vertical CRS Storage in BAG Metadata).  Goals and Guidance for the group, meeting minutes from the group and any code generated for testing can be found in the working group’s GitHub repository and Wiki.
 
 ## Discussion
-The central issue is how to explicitly define a vertical coordinate reference system in the BAG format, but complicating this question is how to handle
-- How to deal with the current BAG structure and XML 
+The central issue is how to explicitly define a vertical coordinate reference system in the BAG format, but complicating this challenge is how to handle 3D or compound coordinate reference systems in the BAG XML.  The BAG library currently expects the coordinate reference system to be broken into two parts with the first being the horizontal CRS and the second being the vertical CRS.
 
 ### EPSG codes
  While EPSG codes have become common for horizontal coordinate systems, many vertical systems either do not have an EPSG code or are an ensemble definition which limits use for navigation as it obfuscates the quality information.  The creation of EPSG codes or a registry for the ONSWG for all members of an ensemble is also not considered a tenable solution.  Although it was strongly recommended by the working group to consider an EPSG solution, the sub-working group does not consider EPSG codes to be a complete solution to having well specified coordinate reference system, and since nearly all BAGs currently are specified with WKT converting to a EPSG solution would be an anti-pattern.
 
-### WKT
+### Well Known Text (WKT)
 
-- WKT1 vs WKT2 use in the BAG
-- Suggested components for vertical part of WKT name, vertical direction (must be up for BAG), vertical units (must be meters for BAG), epoch (if time dependent, such as tidal datums), epsg code if it exists and does not conflict with any information in the WKT
-- Compound and 3D Coordinate reference systems
-- What to do with old data with “Unknown” or “MLLW”?
+WKT is currently the common way to express coordinate reference systems in the BAG for versions later than 1.4.  The OGC WKT2 standard was published in 2019 and becoming more common.  As it currently stands, the georeferencing information in the BAG is simply passed through to and from the user so it would be up to the user to distinguish between WKT2 and the original format.  If WKT is used in the BAG, at the very least the vertical descriptions should contain a name, the vertical direction (must be up for BAG), vertical units (must be meters for BAG), epoch (if time dependent, such as tidal datums), and optionally the ESPG code (if it exists and does not conflict with any information in the WKT or with the BAG specification).
+
+### Handling the current state
+
+If a compound or 3D CRS is used for the BAG, the first field shall contain the georeferencing information and the second should be ignored.  In the future perhaps a compound or 3D CRS should be required and the second field omitted.
+
+Older BAGs that do not contain sufficient information in the vertical part will require either updating by the issuing agency or some continued manual intervention by the data user.
+
+We recognize that the decision to accommodate 
 - Compatibility with other formats, such as GeoTIFF
 
 ### Coordinate transformation support
