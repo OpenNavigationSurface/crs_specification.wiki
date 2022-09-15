@@ -1,25 +1,58 @@
-Goals and Guidance:
+# Recommendations from the sub-working group for Vertical Coordinate Reference Systems (CRS) to the Open Navigation Surface Working Group.
+2022-09-xx
+## Background
+Historically maps were static products, but the advent of Geographic Information Systems has driven a need for declared coordinate reference systems that can facilitate display and use of data in concert with other data sources.  Using data with different coordinate reference systems requires transformations so downstream processes can display or perform work on the data in the same context.  The uncertainty associated with these transformations is often not well tracked leading to ambiguity in the data quality, but data quality is a central to navigational use.
 
-1.1 If 3D or compound the first field (horizontal) shall contain this information and supersede what is in the second (vertical) field.
+The vertical part of coordinate reference systems has often been secondary to the horizontal part, as data were often collected relative to the targeted vertical datum and the uncertainty associated with the vertical datum was not considered to be significant relative to the quality requirements for navigational use.  As the tolerance for vertical uncertainty has become smaller for navigation, the United States is approaching a change in tidal epoch, and more data collected for other uses than navigation and in different vertical datums becomes more common, a clear declaration of the vertical coordinate reference system is important for the Bathymetric Attributed Grid (BAG) format.  A statement of “MLLW” is no longer sufficient for use of the data.
 
-1.2 See 1.1
+The sub-working group for vertical coordinate reference systems was tasked with finding a solution that exists in current standards to facilitate use of the BAG (ONSWG Meeting minutes 2022-06-09) after a decision could not be made to address the concerns raised in the position paper (Vertical CRS Storage in BAG Metadata).  Goals and Guidance for the group, meeting minutes from the group and any code generated for testing can be found in the working group’s GitHub repository and Wiki.
 
-1.3 See 1.1
+## Discussion
+The central issue is how to explicitly define a vertical coordinate reference system in the BAG format, but complicating this question is how to handle
+- How to deal with the current BAG structure and XML 
 
-1.4 The BAG rarely uses EPSG currently, so to prefer EPSG is a change from the current pattern.  Defining as WKT is explicit as EPSG code definitions change change as previous versions are superseded.  WKT should continue to be prefered.  EPSG codes can be added to augment the WKT within the WKT.
+### EPSG codes
+ While EPSG codes have become common for horizontal coordinate systems, many vertical systems either do not have an EPSG code or are an ensemble definition which limits use for navigation as it obfuscates the quality information.  The creation of EPSG codes or a registry for the ONSWG for all members of an ensemble is also not considered a tenable solution.  Although it was strongly recommended by the working group to consider an EPSG solution, the sub-working group does not consider EPSG codes to be a complete solution to having well specified coordinate reference system, and since nearly all BAGs currently are specified with WKT converting to a EPSG solution would be an anti-pattern.
 
-1.5 OGC WKT2 allows for descriptions of CRS objects that contain limited transformations (DerivedCRS, BoundCRS).  We believe this is sufficient to connect BAG data to well known datums which can then have well defined transformations for extended use.
+### WKT
 
-1.6 We can check for if populated. Does BAG want to own checking if correct?  If so we should find another library that is added as a dependency rather than building a WKT validator.   If we are validating the WKT, do we require EPSG for registered WKT codes?
+- WKT1 vs WKT2 use in the BAG
+- Suggested components for vertical part of WKT name, vertical direction (must be up for BAG), vertical units (must be meters for BAG), epoch (if time dependent, such as tidal datums), epsg code if it exists and does not conflict with any information in the WKT
+- Compound and 3D Coordinate reference systems
+- What to do with old data with “Unknown” or “MLLW”?
+- Compatibility with other formats, such as GeoTIFF
 
-Questions:
+### Coordinate transformation support
+- Describe the meaning of the target CRS in a BoundCRS when doing transformations
+- Meaning and availability of information provided in a BoundCRS
+- Storage of corrector surface in the BAG as representing the total transformation described in the BoundCRS
+- Expected consistency in systems between vertical and horizontal, making compound or 3D
+- Use of PROJ strings for describing the abridged transformation in the BoundCRS. Is there another option available?
+- We expect the horizontal information in the BAG to be well known such that transformations will be supported, so additional information to support horizontal transformations isn't required in the BAG.
 
-2.1 See 1.1
+### Validation
+- XML Validation
+    - outside of scope of this group
+- CRS Validation
+    - this in not currently done, so would take effort
+    - need an external library, like PROJ
+    - must have 3D description
+    - Direction of the vertical WKT shall be consistent with the BAG spec, which is as an Elevation (positive up).
+    - Units of measure for the vertical shall be consistent with the BAG spec, which is meters.
 
-2.2 We believe a BoundCRS provides this kind of context
+# Recommendations
+- WKT2 is allowed – version of WKT labeled in XML?
+- CompoundCRS and 3D CRS
+- BoundCRS - Shall be compound if used
+- EPSG in the WKT is helpful if available, but not required
 
-2.3 This would break backward compatibility for users that cannot use WKT2, but does not interfere with the BAG library (or format) backward compatibility.
 
-2.4 ?
+# References:
 
-2.5 Transformation histories are not required.  Uncertainties should incorporate transformation (datum realization) uncertainties.
+[ONSWG Meeting minutes 2022-06-09]( https://github.com/OpenNavigationSurface/crs_specification/blob/main/docs/onswg_mtg_2022-06-09.docx)
+
+[Vertical CRS Storage in BAG Metadata](https://github.com/OpenNavigationSurface/crs_specification/blob/main/docs/2022-05-19_ONSWG_VerticalDatumSpecification.docx)
+
+[Sub-working group GitHub repo]( https://github.com/OpenNavigationSurface/crs_specification)
+
+[Open Geospatial Consortium Well Known Text](https://www.ogc.org/standards/wkt-crs)
