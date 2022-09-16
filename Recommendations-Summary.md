@@ -48,7 +48,7 @@ As far as coordinate reference system validation, it is important to recognize t
 - EPSG in the WKT is helpful if available, but not required.
 
 
-# References:
+# References
 
 [ONSWG Meeting minutes 2022-06-09]( https://github.com/OpenNavigationSurface/crs_specification/blob/main/docs/onswg_mtg_2022-06-09.docx)
 
