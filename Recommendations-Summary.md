@@ -25,11 +25,11 @@ Ideally the CRS for the BAG would be collapsed to a single XML entry, removing t
 
 Older BAGs that do not contain sufficient information in the vertical part will require either updating by the issuing agency or some continued manual intervention by the data user.
 
-We recognize that the decision to accommodate WKT2 may make translation to other formats, such as GeoTIFF, more difficult.  This are the results of limited testing with GDAL:
+We recognize that the decision to accommodate WKT2 may make translation to other formats, such as GeoTIFF, more difficult.  These are the results of limited testing with GDAL:
 - GeoTIFF
 
 ### Coordinate transformation support
-The next step after explicitly defining a coordinate reference system, and perhaps the purpose, is enabling transformations.  The previous BAG specification does contain reference to a "datum transformation parameter group" ([BAG spec geo-referencing](https://github.com/OpenNavigationSurface/BAG/wiki/FSD-AxiomaticDefs#coordinate-system-orientation-and-geo-referencing)), the reference is to 
+The next step after explicitly defining a coordinate reference system, and perhaps the purpose, is enabling transformations.  The previous BAG specification does contain reference to a "datum transformation parameter group" ([BAG spec geo-referencing](https://github.com/OpenNavigationSurface/BAG/wiki/FSD-AxiomaticDefs#coordinate-system-orientation-and-geo-referencing)), **but no other reference to this information in the BAG format or BAG library was found (confirm)**.
 - Describe the meaning of the target CRS in a BoundCRS when doing transformations
 - Meaning and availability of information provided in a BoundCRS
 - Storage of corrector surface in the BAG as representing the total transformation described in the BoundCRS
