@@ -26,12 +26,14 @@ Ideally the CRS for the BAG would be collapsed to a single XML entry, removing t
 Older BAGs that do not contain sufficient information in the vertical part will require either updating by the issuing agency or some continued manual intervention by the data user.
 
 We recognize that the decision to accommodate WKT2 may make translation to other formats, such as GeoTIFF, more difficult.  These are the results of limited testing with GDAL:
-- GeoTIFF
+- **GeoTIFF**
 
 ### Coordinate transformation support
 The next step after explicitly defining a coordinate reference system, and perhaps the purpose, is enabling transformations.  The previous BAG specification does contain reference to a "datum transformation parameter group" ([BAG spec geo-referencing](https://github.com/OpenNavigationSurface/BAG/wiki/FSD-AxiomaticDefs#coordinate-system-orientation-and-geo-referencing)), but no other reference to this information in the BAG specification or BAG library was found.
 
 We think using a BoundCRS is a reasonable way to explicitly specify a coordinate reference system that is not well defined through some form of registry.  We have demonstrated the creation and use of a BoundCRS as part of the examples found in the repository associated with this sub-working group.  While perhaps not ideal, we believe permitting the use of PROJ strings in the transformation field is reasonable for datums that are described relative to other datums through several parameter files.  Indeed, another option to describe the vertical datums as described through VDatum files as an abridged transformation could not be found.  While the goal of this approach is reference the parameter files explicitly, the potential lack of access to these files could remove the utility for direct transformations.  While it is the job of the issuing agency to provide access through a content delivery network or similar, the separation surface contained in the BAG could be used to described the transformation and referenced through the BoundCRS, although this operation was not tested.  In this situation a way to reference the original files used to create the separation surface should be specified to maintain explicit definitions.  If using a BoundCRS, we recommend that it is a CompoundCRS to enforce consistency between the horizontal and vertical frames.  Preferably the target coordinate system would be well known and have an EPSG code to facilitate further transformations from the target.  In general we expect the horizontal coordinate reference system (if distinct from the vertical system within a CompoundCRS) to be well known and not need to be described as part of the transformation.
+
+It is important to note that transformation uncertainties are expected to be applied appropriately to the uncertainty layer, thereby ensuring suitability for navigation.  We do not expect transformation histories to be incorporated into the BAG.
 
 ### Validation
 While it would be beneficial to validate BAGs written by the BAG library, it is important to consider BAGs written by other means, such as GDAL, may not meet all of the specifications unless they are well spelled out in the format specification document.  Validation of the BAG as a whole is outside of the scope of this working group.
@@ -39,10 +41,11 @@ While it would be beneficial to validate BAGs written by the BAG library, it is 
 As far as coordinate reference system validation, it is important to recognize that the coordinate reference systems are currently just passed through to and from the user.  Adding validation would in turn add significant code to the BAG which would need to be maintained, with the obvious benefit of improving overall quality of BAGs written by the BAG library.  If the larger working group feels that this additional overhead is worth adding, we recommend adding [PROJ](https://proj.org/) as a dependency to minimize the work to keep validation up to date.  An important part of the validation process should be to enforce the BAG specification as elevation (positive up) and as meters in the vertical.
 
 # Recommendations
-- WKT2 is allowed – version of WKT labeled in XML?
-- CompoundCRS and 3D CRS
-- BoundCRS - Shall be compound if used
-- EPSG in the WKT is helpful if available, but not required
+- WKT2 is allowed
+- If a CompoundCRS or 3D CRS is used it shall be placed in the first XML field.
+- BoundCRS shall be compound if used.
+- PROJ strings can be used to describe transformations in the BoundCRS.
+- EPSG in the WKT is helpful if available, but not required.
 
 
 # References:
