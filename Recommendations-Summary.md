@@ -41,7 +41,7 @@ While it would be beneficial to validate BAGs written by the BAG library, it is 
 As far as coordinate reference system validation, it is important to recognize that the coordinate reference systems are currently just passed through to and from the user.  Adding validation would in turn add significant code to the BAG which would need to be maintained, with the obvious benefit of improving overall quality of BAGs written by the BAG library.  If the larger working group feels that this additional overhead is worth adding, we recommend adding [PROJ](https://proj.org/) as a dependency to minimize the work to keep validation up to date.  An important part of the validation process should be to enforce the BAG specification as elevation (positive up) and as meters in the vertical.
 
 # Recommendations
-- WKT2 is allowed
+- WKT2 is allowed, and even preferred, in the BAG, but the version of WKT must be consistent between the two coordinate reference fields if both are used.
 - If a CompoundCRS or 3D CRS is used it shall be placed in the first XML field.
 - BoundCRS shall be compound if used.
 - PROJ strings can be used to describe transformations in the BoundCRS.
