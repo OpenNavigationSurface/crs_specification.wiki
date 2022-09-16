@@ -6,6 +6,7 @@ Attendees: Andre, Jack, Chris, Glen
 - BAG is specified as meters for the vertical unit?  Glen will check.
     - [Confirmed](https://github.com/OpenNavigationSurface/BAG/wiki/FSD-AxiomaticDefs#units)
 - Test use of BoundCRS with GDAL. Glen will test.
+    - Able to make OSR object, but to what end?
 - Confirm Geographic CRS is okay in the BAG. Glen
     - [Confirmed](https://github.com/OpenNavigationSurface/BAG/wiki/FSD-AxiomaticDefs#units)
 - Convert recommendations outline to full recommendations draft. Glen
