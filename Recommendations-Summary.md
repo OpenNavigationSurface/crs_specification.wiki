@@ -5,7 +5,7 @@ Historically maps were static products, but the advent of Geographic Information
 
 The vertical part of coordinate reference systems has often been secondary to the horizontal part, as data were often collected relative to the targeted vertical datum and the uncertainty associated with the vertical datum was not considered to be significant relative to the quality requirements for navigational use.  As the tolerance for vertical uncertainty has become smaller for navigation, the United States is approaching a change in tidal epoch, and more data collected for other uses than navigation and in different vertical datums becomes more common, a clear declaration of the vertical coordinate reference system is important for the Bathymetric Attributed Grid (BAG) format.  A statement of “MLLW” is no longer sufficient for use of the data.
 
-The sub-working group for vertical coordinate reference systems was tasked with finding a solution that exists in current standards to facilitate use of the BAG ([ONSWG Meeting minutes 2022-06-09]( https://github.com/OpenNavigationSurface/crs_specification/blob/main/docs/onswg_mtg_2022-06-09.docx)) after a decision could not be made to address the concerns raised in the position paper ([Vertical CRS Storage in BAG Metadata](https://github.com/OpenNavigationSurface/crs_specification/blob/main/docs/2022-05-19_ONSWG_VerticalDatumSpecification.docx)).  Goals and Guidance for the group, meeting minutes from the group and any code generated for testing can be found in the working group’s GitHub repository and Wiki.
+The sub-working group for vertical coordinate reference systems was tasked with finding a solution that exists in current standards to facilitate use of the BAG ([ONSWG Meeting minutes 2022-06-09]( https://github.com/OpenNavigationSurface/crs_specification/blob/main/docs/onswg_mtg_2022-06-09.docx)) after a decision could not be made to address the concerns raised in the position paper ([Vertical CRS Storage in BAG Metadata](https://github.com/OpenNavigationSurface/crs_specification/blob/main/docs/2022-05-19_ONSWG_VerticalDatumSpecification.docx)).  Goals and Guidance for the group, meeting minutes from the group and any code generated for testing can be found in the working group’s [GitHub repository and Wiki](https://github.com/OpenNavigationSurface/crs_specification).
 
 ## Discussion
 The central issue is how to explicitly define a vertical coordinate reference system in the BAG format, but complicating this challenge is how to handle 3D or compound coordinate reference systems in the BAG XML.  The BAG library currently expects the coordinate reference system to be broken into two parts with the first being the horizontal CRS and the second being the vertical CRS.
@@ -57,7 +57,7 @@ We think using a BoundCRS is a reasonable way to explicitly specify a coordinate
 
 [Vertical CRS Storage in BAG Metadata](https://github.com/OpenNavigationSurface/crs_specification/blob/main/docs/2022-05-19_ONSWG_VerticalDatumSpecification.docx)
 
-[Sub-working group GitHub repo]( https://github.com/OpenNavigationSurface/crs_specification)
+[Sub-working group GitHub repository]( https://github.com/OpenNavigationSurface/crs_specification)
 
 [Open Geospatial Consortium Well Known Text](https://www.ogc.org/standards/wkt-crs)
 
