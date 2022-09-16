@@ -1,4 +1,4 @@
-# Recommendations from the sub-working group for Vertical Coordinate Reference Systems (CRS) to the Open Navigation Surface Working Group.
+# Recommendations from the sub-working group for Vertical Coordinate Reference Systems (CRS) to the Open Navigation Surface Working Group
 2022-09-xx
 ## Background
 Historically maps were static products, but the advent of Geographic Information Systems has driven a need for declared coordinate reference systems that can facilitate display and use of data in concert with other data sources.  Using data with different coordinate reference systems requires transformations so downstream processes can display or perform work on the data in the same context.  The uncertainty associated with these transformations is often not well tracked leading to ambiguity in the data quality, but data quality is a central to navigational use.
@@ -34,15 +34,9 @@ The next step after explicitly defining a coordinate reference system, and perha
 We think using a BoundCRS is a reasonable way to explicitly specify a coordinate reference system that is not well defined through some form of registry.  We have demonstrated the creation and use of a BoundCRS as part of the examples found in the repository associated with this sub-working group.  While perhaps not ideal, we believe permitting the use of PROJ strings in the transformation field is reasonable for datums that are described relative to other datums through several parameter files.  Indeed, another option to describe the vertical datums as described through VDatum files as an abridged transformation could not be found.  While the goal of this approach is reference the parameter files explicitly, the potential lack of access to these files could remove the utility for direct transformations.  While it is the job of the issuing agency to provide access through a content delivery network or similar, the separation surface contained in the BAG could be used to described the transformation and referenced through the BoundCRS, although this operation was not tested.  In this situation a way to reference the original files used to create the separation surface should be specified to maintain explicit definitions.  If using a BoundCRS, we recommend that it is a CompoundCRS to enforce consistency between the horizontal and vertical frames.  Preferably the target coordinate system would be well known and have an EPSG code to facilitate further transformations from the target.  In general we expect the horizontal coordinate reference system (if distinct from the vertical system within a CompoundCRS) to be well known and not need to be described as part of the transformation.
 
 ### Validation
-- Validation is a question for the BAG library, but the specification should be clear to drive other BAG readers / writers toward doing the expected thing.
-- XML Validation
-    - outside of scope of this group
-- CRS Validation
-    - this in not currently done, so would take effort
-    - need an external library, like PROJ
-    - must have 3D description
-    - Direction of the vertical WKT shall be consistent with the BAG spec, which is as an Elevation (positive up).
-    - Units of measure for the vertical shall be consistent with the BAG spec, which is meters.
+While it would be beneficial to validate BAGs written by the BAG library, it is important to consider BAGs written by other means, such as GDAL, may not meet all of the specifications unless they are well spelled out in the format specification document.  Validation of the BAG as a whole is outside of the scope of this working group.
+
+As far as coordinate reference system validation, it is important to recognize that the coordinate reference systems are currently just passed through to and from the user.  Adding validation would in turn add significant code to the BAG which would need to be maintained, with the obvious benefit of improving overall quality of BAGs written by the BAG library.  If the larger working group feels that this additional overhead is worth adding, we recommend adding [PROJ](https://proj.org/) as a dependency to minimize the work to keep validation up to date.  An important part of the validation process should be to enforce the BAG specification as elevation (positive up) and as meters in the vertical.
 
 # Recommendations
 - WKT2 is allowed – version of WKT labeled in XML?
@@ -62,3 +56,5 @@ We think using a BoundCRS is a reasonable way to explicitly specify a coordinate
 [Open Geospatial Consortium Well Known Text](https://www.ogc.org/standards/wkt-crs)
 
 [BAG spec geo-referencing](https://github.com/OpenNavigationSurface/BAG/wiki/FSD-AxiomaticDefs#coordinate-system-orientation-and-geo-referencing)
+
+[PROJ](https://proj.org/)
