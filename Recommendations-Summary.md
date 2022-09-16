@@ -17,14 +17,16 @@ The central issue is how to explicitly define a vertical coordinate reference sy
 
 WKT is currently the common way to express coordinate reference systems in the BAG for versions later than 1.4.  The OGC WKT2 standard was published in 2019 and becoming more common.  As it currently stands, the georeferencing information in the BAG is simply passed through to and from the user so it would be up to the user to distinguish between WKT2 and the original format.  If WKT is used in the BAG, at the very least the vertical descriptions should contain a name, the vertical direction (must be up for BAG), vertical units (must be meters for BAG), epoch (if time dependent, such as tidal datums), and optionally the ESPG code (if it exists and does not conflict with any information in the WKT or with the BAG specification).
 
+WKT2 has the advantage of specifying a BoundCRS, which is a coordinate reference system which is bound to another through an (abridged) transformation.  In a BoundCRS the source (used in the data) coordinate reference system is described, as is the target coordinate reference system with the transformation.  The transformation is specific about the parameters or parameter files used to define the transformation, making the definition of the source explicit relative to the target.
+
 ### Handling the current state
 
-If a compound or 3D CRS is used for the BAG, the first field shall contain the georeferencing information and the second should be ignored.  In the future perhaps a compound or 3D CRS should be required and the second field omitted.
+Ideally the CRS for the BAG would be collapsed to a single XML entry, removing the need to a second and often ambiguous field.  In this case a Compound or 3D coordinate reference system would be used.  Systems that still do not describe the vertical would simply describe a horizontal CRS, leaving the vertical unknown as it is often in the BAG currently.  In the current situation with two fields, if a compound or 3D CRS is used for the BAG, the first field shall contain the georeferencing information and the second should be ignored.  In the future perhaps a compound or 3D CRS should be required and the second field omitted.
 
 Older BAGs that do not contain sufficient information in the vertical part will require either updating by the issuing agency or some continued manual intervention by the data user.
 
-We recognize that the decision to accommodate 
-- Compatibility with other formats, such as GeoTIFF
+We recognize that the decision to accommodate WKT2 may make translation to other formats, such as GeoTIFF, more difficult.  This are the results of limited testing with GDAL:
+- GeoTIFF
 
 ### Coordinate transformation support
 - Describe the meaning of the target CRS in a BoundCRS when doing transformations
