@@ -35,6 +35,7 @@ We recognize that the decision to accommodate
 - We expect the horizontal information in the BAG to be well known such that transformations will be supported, so additional information to support horizontal transformations isn't required in the BAG.
 
 ### Validation
+- Validation is a question for the BAG library, but the specification should be clear to drive other BAG readers / writers toward doing the expected thing.
 - XML Validation
     - outside of scope of this group
 - CRS Validation
