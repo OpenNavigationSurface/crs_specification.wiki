@@ -12,4 +12,4 @@ Discussion on recommendations:
 1. With WKT2 the statement in the FSD noting the position vector convention is not required
 1. Should state that WKT1 is still supported but not preferred
 
-Once we have these updates we will send to the larger working group for feedback or further questions.
+Once we have these updates we will send a 24 hr notice to this group before sending on to the larger working group for feedback and further questions.
