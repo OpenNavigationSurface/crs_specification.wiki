@@ -45,7 +45,7 @@ As far as coordinate reference system validation, it is important to recognize t
 If the transformation position vector specification in the BAG is not deprecated there should be some form of validation on a WKT2 string to ensure it is consistent with the specification.
 
 ## Examples
-### A few examples of a BoundCRS can be found at the following links to inform ONSWG members on what might be expected in the BAG:
+**BoundCRS**
 
 [BoundCRS examples from OGC specification.](http://docs.opengeospatial.org/is/18-010r7/18-010r7.html#155:~:text=defined%20in%2017.2.6.-,20.3%C2%A0%C2%A0%20Examples%20of%20WKT%20describing%20a%20bound%20CRS,-EXAMPLE%201%C2%A0%C2%A0%C2%A0%C2%A0%C2%A0)
 
@@ -53,7 +53,7 @@ If the transformation position vector specification in the BAG is not deprecated
 
 **Jack to add NSRS example**
 
-### Other WKT2 examples that may be of interest to the ONSWG
+**General WKT2 examples**
 
 [WKT2 with deriving converstion.](https://epsg.org/crs/wkt/id/6357)
 
