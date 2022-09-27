@@ -17,7 +17,7 @@ The central issue is how to explicitly define a vertical coordinate reference sy
 
 WKT is currently the common way to express coordinate reference systems in the BAG for versions later than 1.4.  The OGC WKT2 standard was published in 2019 and becoming more common.  As it currently stands, the georeferencing information in the BAG is simply passed through to and from the user so it would be up to the user to distinguish between WKT2 and the original format.  If WKT is used in the BAG, at the very least the vertical descriptions should contain a name, the vertical direction (must be up for BAG), vertical units (must be meters for BAG), epoch (if time dependent, such as tidal datums), and optionally the ESPG code (if it exists and does not conflict with any information in the WKT or with the BAG specification).
 
-WKT2 has the advantage of supporting the BoundCRS construct, which allows one to express a coordinate reference system which is bound to another through an (abridged) transformation.  In a BoundCRS the source (used in the data) coordinate reference system is described, as is the target coordinate reference system with the transformation.  The transformation is specific about the parameters or parameter files used to define the transformation, making the definition of the source explicit relative to the target.
+WKT2 has the advantage of supporting the BoundCRS construct, which allows one to express a coordinate reference system which is bound to another through an (abridged) transformation.  In a BoundCRS the source (used in the data) coordinate reference system is described, as is the target coordinate reference system with the transformation.  The transformation is specific about the parameters or parameter files used to define the transformation, making the definition of the source explicit relative to the target.  It is worth noting that the position vector for transformations is included in WKT2 definitions which may lead to deprecating the BAG specification for the position vector.
 
 ### Handling the current state
 
@@ -35,13 +35,25 @@ We think using a BoundCRS is a reasonable way to explicitly specify a coordinate
 
 It is important to note that transformation uncertainties are expected to be applied appropriately to the uncertainty layer, thereby ensuring suitability for navigation.  We do not expect transformation histories to be incorporated into the BAG.
 
+**Need to add a note about where to find time for the data in the BAG to support transformations** 
+
 ### Validation
 While it would be beneficial to validate BAGs written by the BAG library, it is important to consider BAGs written by other means, such as GDAL, may not meet all of the specifications unless they are well spelled out in the format specification document.  Validation of the BAG as a whole is outside of the scope of this working group.
 
 As far as coordinate reference system validation, it is important to recognize that the coordinate reference systems are currently just passed through to and from the user.  Adding validation would in turn add significant code to the BAG which would need to be maintained, with the obvious benefit of improving overall quality of BAGs written by the BAG library.  If the larger working group feels that this additional overhead is worth adding, we recommend adding [PROJ](https://proj.org/) as a dependency to minimize the work to keep validation up to date.  An important part of the validation process should be to enforce the BAG specification as elevation (positive up) and as meters in the vertical.
 
+## Examples
+A few examples of a BoundCRS can be found at the following links to inform ONSWG members on what might be expected in the BAG.
+
+[BoundCRS examples from OGC specification.](http://docs.opengeospatial.org/is/18-010r7/18-010r7.html#155:~:text=defined%20in%2017.2.6.-,20.3%C2%A0%C2%A0%20Examples%20of%20WKT%20describing%20a%20bound%20CRS,-EXAMPLE%201%C2%A0%C2%A0%C2%A0%C2%A0%C2%A0)
+
+[BoundCRS as proposed by Coast Survey to deal with VDatum definitions](https://github.com/OpenNavigationSurface/crs_specification/blob/0065dd634dd1b82c75232b6cd54e6db293972d0a/examples/boundcrs_compound.py#L63)
+
+**Jack to add NSRS example**
+
 # Recommendations
 - WKT2 is allowed, and even preferred, in the BAG, but the version of WKT must be consistent between the two coordinate reference fields if both are used.
+- The original WKT (WKT1) should no longer be preferred but should continue to be supported for backward compatibility.
 - If a CompoundCRS or 3D CRS is used it shall be placed in the first XML field.
 - BoundCRS shall be compound if used.
 - PROJ strings can be used to describe transformations in the BoundCRS.
