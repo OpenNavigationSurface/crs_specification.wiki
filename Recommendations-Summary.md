@@ -50,7 +50,7 @@ If the transformation position vector specification in the BAG is not deprecated
 
 [BoundCRS as proposed by Coast Survey to deal with VDatum definitions](https://github.com/OpenNavigationSurface/crs_specification/blob/0065dd634dd1b82c75232b6cd54e6db293972d0a/examples/boundcrs_compound.py#L63)
 
-**Jack to add NSRS example**
+Link NSRS example
 
 **General WKT2 examples**
 
