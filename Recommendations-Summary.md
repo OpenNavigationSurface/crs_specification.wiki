@@ -1,5 +1,5 @@
 # Recommendations from the sub-working group for Vertical Coordinate Reference Systems (CRS) to the Open Navigation Surface Working Group
-2022-10-xx
+2022-10-xx Draft
 ## Background
 Historically maps were static products, but the advent of Geographic Information Systems has driven a need for declared coordinate reference systems that can facilitate display and use of data in concert with other data sources.  Using data with different coordinate reference systems requires transformations so downstream processes can display or perform work on the data in the same context.  The uncertainty associated with these transformations is often not well tracked leading to ambiguity in the data quality, but data quality is a central to navigational use.
 
