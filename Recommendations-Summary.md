@@ -34,7 +34,7 @@ We think using a BoundCRS is a reasonable way to explicitly specify a coordinate
 
 It is important to note that transformation uncertainties are expected to be applied appropriately to the uncertainty layer, thereby ensuring suitability for navigation.  We do not expect transformation histories to be incorporated into the BAG.
 
-**Need to add a note about where to find time for the data in the BAG to support transformations** 
+Time dependent transformations need a reference time for when the provided coordinate reference system is valid.  Within the BAG metadata XML, processing time can be found in the Process_Step_Info in the dataQualityInfo XML Node.  Since this is the time that the data were processed to the provided coordinate system, we recommend this time be used as the reference time for transformations. 
 
 ### Validation
 While it would be beneficial to validate BAGs written by the BAG library, it is important to consider BAGs written by other means, such as GDAL, may not meet all of the specifications unless they are well spelled out in the format specification document.  Validation of the BAG as a whole is outside of the scope of this working group.
