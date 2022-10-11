@@ -1,5 +1,5 @@
 # Recommendations from the sub-working group for Vertical Coordinate Reference Systems (CRS) to the Open Navigation Surface Working Group
-2022-09-xx
+2022-10-xx
 ## Background
 Historically maps were static products, but the advent of Geographic Information Systems has driven a need for declared coordinate reference systems that can facilitate display and use of data in concert with other data sources.  Using data with different coordinate reference systems requires transformations so downstream processes can display or perform work on the data in the same context.  The uncertainty associated with these transformations is often not well tracked leading to ambiguity in the data quality, but data quality is a central to navigational use.
 
@@ -25,8 +25,7 @@ Ideally the CRS for the BAG would be collapsed to a single XML entry, removing t
 
 Older BAGs that do not contain sufficient information in the vertical part will require either updating by the issuing agency or some continued manual intervention by the data user.
 
-We recognize that the decision to accommodate WKT2 may make translation to other formats, such as GeoTIFF, more difficult.  These are the results of limited testing with GDAL:
-- **GeoTIFF**
+We recognize that the decision to accommodate WKT2 may make translation to other formats more difficult.  While [we were able to demonstrate the use of a BoundCRS in a GeoTIFF](https://github.com/OpenNavigationSurface/crs_specification/blob/main/examples/test_boundcrs_geotiff.py), as a common and open format, using GDAL, the result made use of a sidecar file rather than storing the georeferencing information internal to the GeoTIFF.  While this risks loss of the georeferencing information when using a GeoTIFF, it does demonstrate the translation to a common format. 
 
 ### Coordinate transformation support
 The next step after explicitly defining a coordinate reference system, and perhaps the purpose, is enabling transformations.  The previous BAG specification does contain reference to a "datum transformation parameter group" ([BAG spec geo-referencing](https://github.com/OpenNavigationSurface/BAG/wiki/FSD-AxiomaticDefs#coordinate-system-orientation-and-geo-referencing)), but no other reference to this information in the BAG specification or BAG library was found.
