@@ -48,8 +48,6 @@ As far as coordinate reference system validation, it is important to recognize t
 
 [BoundCRS as proposed by Coast Survey to deal with VDatum definitions](https://github.com/OpenNavigationSurface/crs_specification/blob/0065dd634dd1b82c75232b6cd54e6db293972d0a/examples/boundcrs_compound.py#L63)
 
-Link NSRS example
-
 **General WKT2 examples**
 
 [WKT2 with deriving converstion.](https://epsg.org/crs/wkt/id/6357)
@@ -59,6 +57,7 @@ Link NSRS example
 # Recommendations
 - WKT2 is allowed, and even preferred, in the BAG, but the version of WKT must be consistent between the two coordinate reference fields if both are used.
 - The original WKT (WKT1) should no longer be preferred but should continue to be supported for backward compatibility.
+- The XML should included an identifier for the reference system description type so users know if they are likely to encounter WKT or WKT2.
 - If a CompoundCRS or 3D CRS is used it shall be placed in the first XML field.
 - BoundCRS shall be compound if used.
 - PROJ strings can be used to describe transformations in the BoundCRS.
