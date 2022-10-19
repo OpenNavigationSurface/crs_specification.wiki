@@ -11,7 +11,7 @@ The sub-working group for vertical CRS metadata was tasked with finding a soluti
 The BAG library currently expects the CRS to be broken into two components: horizontal and vertical.  To precisely reference in the BAG XML metadata the defining vertical CRS we must accommodate both three-dimensional (position vector) and specialized compound-system realizations.
 
 ### EPSG codes
-While EPSG codes have become common for horizontal coordinate systems, many vertical systems do not have an EPSG code or multiple realizations of "the same" CRS are lumped together within an ensemble definition. Metadata which references such an ensemble CRS obfuscates the quality of information and complicates the construction of an authoritative composite product from different sources. The requirement to register new CRS definitions and their subsequent realizations to the EPSG registry before they may be referenced in BAG metadata is not a tenable solution. In the case of NOAA, mapping and charting data are linked to numerous localized ortho-tidal datum definitions over time. Although it was strongly recommended by the working group to consider the "EPSG solution", the sub-working group does not consider EPSG codes to be a self-contained solution that is ready for all BAG CRS metadata needs.
+While EPSG codes have become common for horizontal coordinate systems, many vertical systems do not have an EPSG code or multiple realizations of "the same" CRS are lumped together within an ensemble definition. Metadata which references such an ensemble CRS obfuscates the quality of information and complicates the construction of an authoritative composite product from different sources. The requirement to register new CRS definitions and their subsequent realizations to the EPSG registry before they may be referenced in BAG metadata is not a tenable solution. In the case of NOAA, mapping and charting data are linked to numerous localized ortho-tidal datum definitions over time. Although it was strongly recommended by the working group to consider an "EPSG solution", the sub-working group does not consider EPSG codes to be a self-contained solution that is ready for all BAG CRS metadata needs.
 
 ### Well Known Text (WKT), WKT2, and the Bound CRS
 
@@ -32,15 +32,17 @@ We recognize that the decision to accommodate WKT2 may make translation of BAG m
 ### Coordinate transformation support
 The previous BAG specification does contain reference to a "datum transformation parameter group" ([BAG spec geo-referencing](https://github.com/OpenNavigationSurface/BAG/wiki/FSD-AxiomaticDefs#coordinate-system-orientation-and-geo-referencing)), but no other reference to this information in the BAG specification or BAG library was found.
 
-The BoundCRS construct is a reasonable way to specify a CRS in a self-describing manner.  We have demonstrated the creation and use of a BoundCRS as part of the examples found in the repository associated with this sub-working group.  While perhaps not ideal, we believe the use of the PROJ-based coordinate operation method in the BoundCRS abridged transformation clause is reasonable and quite practical when coordinate system datums are described relative to others through a pipeline of parameter files. Indeed, no other option to capture into CRS metadata the vertical datums as described through NOAA VDatum grids could be found.
+The BoundCRS construct is a reasonable way to specify a CRS in a self-describing manner.  We have demonstrated the creation and use of a BoundCRS as part of the examples found in the repository associated with this sub-working group.  While perhaps not ideal, we believe the use of the PROJ-based coordinate operation method in the BoundCRS abridged transformation clause is reasonable and quite practical when coordinate system datums are described relative to others through a pipeline of parameter files. Indeed, no other option exists to capture a multistep transformation in the WKT of the BoundCRS. NOAA VDatum geodetic ortho-tidal transformations involve two to three grids; even if all the required multistep conversion realizations were collapsed to use just a single grid each, that would not cover all use cases. This would be possible, for example, via coordinate operation method "Geog3D to Geog2D+GravityRelated Height (gtx)" (EPSG 1088), but that precludes a source CRS of any type other than geographic: BAGS are often published in a source CRS that is projected (e.g., UTM).
 
-If using a BoundCRS, we recommend that the SourceCRS be of type compound to enforce consistency between the horizontal and vertical frames; in general, we expect the horizontal CRS here to be well known such that its role in the BoundCRS transformation is easily accommodated. As discussed above, the TargetCRS should be truly well known—ideally registered as an EPSG code—to facilitate the coordinate transformation of the BAG source data into a variety of other coordinate options.
+If using a BoundCRS, we recommend that the SourceCRS be of type compound to enforce consistency between the horizontal and vertical frames; in general, we expect the horizontal CRS here to be well known such that its role in the BoundCRS transformation is easily accommodated. As discussed above, the TargetCRS should be truly well known to facilitate the coordinate transformation of the BAG source data into a variety of other coordinate options.
 
 The potential lack of access to BoundCRS parameter file data (e.g., vertical transformation grids) impacts coordinate transformation utility. The BAG Vertical Surface Correctors dataset presents a convenient location to convey this essential information short of some other content delivery route, although this operation was not tested by the sub-working group. To support this option, a way to reference the authoritative source parameter files should be accommodated in the BAG Vertical Surface Correctors metadata.
 
 Transformation uncertainties are expected to be applied appropriately to the uncertainty layer, thereby ensuring suitability for navigation and other applications in geomatics.  We do not expect transformation histories to be incorporated into the BAG.
 
-With respect to capturing a formal record of coordinate epoch or reference frame epoch in WKT, the COORDINATEMETADATA[] (not supported by PROJ currently) and the DYNAMIC[FRAMEEPOCH[]] construct are limited to CRS of type dynamic. In EPSG, CRSs are often registered of type static, but whose realizations do indeed have a meaningful epoch that is different from the nominal CRS definition. In general, the WKT ID[] construct may be the most easy way to accommodate CRS epoch, as well as other descriptive metadata such as name and authority.
+To capture a formal record of coordinate epoch or reference frame epoch in WKT, the COORDINATEMETADATA[] (not supported by PROJ currently) and the DYNAMIC[FRAMEEPOCH[]] construct are available (resp.) but limited to the CRS of type dynamic. In EPSG, a CRS variety is often registered as static only, but alternative time realizations from the base definition may nonetheless be required to complete the metadata description. The CRS type would either need to be changed or distinct dynamic CRSs must be registered in EPSG to cover this situation; alternatively, the WKT ID[] construct presents a more nimble way to identify the CRS epoch, as well as other descriptive metadata including name, authority, and other attributes.
+
+Applicable geographic area of usage (WKT extent) of the CRS presents a somewhat similar challenge. In EPSG, an applicable CRS (or coordinate operation or associated datum) may for example include usage details of an "onshore" extent only. Again, the recourse is to submit a request to change the existing registered definition, or expand the EPSG registry with a new instance. It is also worth noting that the EPSG-registered extent includes a code to reference (any) detailed geometry. [WKT includes a text representation of geometry](https://en.wikipedia.org/wiki/Well-known_text_representation_of_geometry), but the CRS, etc. WKT includes just a descriptive name (AREA) and possibly bounding box (BBOX) coordinates; neither the extend code nor the WKT geometry format is included.
 
 ### Validation
 
@@ -48,39 +50,37 @@ It is important again to recognize that the CRSs are currently just passed throu
 
 While it would be beneficial to validate BAGs written by the BAG library, it is important to consider BAGs written outside of that, such as GDAL currently. Specifications that are "machine readable" in this regard are desirable, but exhaustive validation details of the BAG metadata is outside of the scope of this sub-working group.
 
-## Examples
-**BoundCRS**
+## Notes
 
-[BoundCRS examples from OGC specification.](http://docs.opengeospatial.org/is/18-010r7/18-010r7.html#155:~:text=defined%20in%2017.2.6.-,20.3%C2%A0%C2%A0%20Examples%20of%20WKT%20describing%20a%20bound%20CRS,-EXAMPLE%201%C2%A0%C2%A0%C2%A0%C2%A0%C2%A0)
+[OGC WKT 18-010r7, Version 2.0.6, Annex B.8 Version of CRS WKT](http://docs.opengeospatial.org/is/18-010r7/18-010r7.html#196)
 
-[BoundCRS as proposed by Coast Survey to deal with VDatum definitions](https://github.com/OpenNavigationSurface/crs_specification/blob/0065dd634dd1b82c75232b6cd54e6db293972d0a/examples/boundcrs_compound.py#L63)
+[BoundCRS examples from OGC specification](http://docs.opengeospatial.org/is/18-010r7/18-010r7.html#155)
 
-**General WKT2 examples**
+[Example of a BoundCRS as proposed by Coast Survey to deal with NOAA VDatum CRS realizations](https://github.com/OpenNavigationSurface/crs_specification/blob/0065dd634dd1b82c75232b6cd54e6db293972d0a/examples/boundcrs_compound.py#L63)
 
-[WKT2 with deriving converstion.](https://epsg.org/crs/wkt/id/6357)
-
-[WKT2 chart datum with minimal information.](https://epsg.org/crs/wkt/id/9672)
-
-# Recommendations
-- WKT2 is allowed, and even preferred, in the BAG, but the version of WKT must be consistent between the two coordinate reference fields if both are used.
-- The original WKT (WKT1) should no longer be preferred but should continue to be supported for backward compatibility.
-- The XML should included an identifier for the reference system description type so users know if they are likely to encounter WKT or WKT2.
+## Recommendations
+- WKT2 is allowed and preferred in the BAG format specification moving forward, but older WKT should continue to be supported for backward compatibility.
+- The version of WKT must be consistent throughout a given BAG dataset.
+- The BAG metadata should included an identifier for the reference system description type to be explicit as to whether WKT2 or older WKT is used.
 - If a CompoundCRS or 3D CRS is used it shall be placed in the first XML field.
-- BoundCRS shall be compound if used.
-- PROJ strings can be used to describe transformations in the BoundCRS.
+- A BoundCRS shall be compound if used.
+- Use of the PROJ-based coordinate operation method is permitted in the BoundCRS abridged transformation.
 - EPSG in the WKT is helpful if available, but not required.
 
+## References
 
-# References
+[Open Navigation Surface Working Group (ONSWG) Meeting minutes 2022-06-09]( https://github.com/OpenNavigationSurface/crs_specification/blob/main/docs/onswg_mtg_2022-06-09.docx)
 
-[ONSWG Meeting minutes 2022-06-09]( https://github.com/OpenNavigationSurface/crs_specification/blob/main/docs/onswg_mtg_2022-06-09.docx)
+[Bathymetry Attributed Grid (BAG) Coordinate System Orientation and Geo-Referencing](https://github.com/OpenNavigationSurface/BAG/wiki/FSD-AxiomaticDefs#coordinate-system-orientation-and-geo-referencing)
 
-[Vertical CRS Storage in BAG Metadata](https://github.com/OpenNavigationSurface/crs_specification/blob/main/docs/2022-05-19_ONSWG_VerticalDatumSpecification.docx)
+[ONSWG BAG CRS metadata sub-working group GitHub repository](https://github.com/OpenNavigationSurface/crs_specification)
 
-[Sub-working group GitHub repository]( https://github.com/OpenNavigationSurface/crs_specification)
+[Vertical CRS Storage in BAG Metadata](https://github.com/OpenNavigationSurface/crs_specification/blob/main/docs/2022-05-19_ONSWG_VerticalDatumSpecification.docx?raw=true)
 
-[Open Geospatial Consortium Well Known Text](https://www.ogc.org/standards/wkt-crs)
+[Open Geospatial Consortium (OGC) Well Known Text (WKT)](https://www.ogc.org/standards/wkt-crs)
 
-[BAG spec geo-referencing](https://github.com/OpenNavigationSurface/BAG/wiki/FSD-AxiomaticDefs#coordinate-system-orientation-and-geo-referencing)
+[OGC Implementation Standard document for WKT: 18-010r7, Version 2.0.6](https://docs.opengeospatial.org/is/18-010r7/18-010r7.html)
+
+[EPSG Geodetic Parameter Registry](https://epsg.org/home.html)
 
 [PROJ](https://proj.org/)
