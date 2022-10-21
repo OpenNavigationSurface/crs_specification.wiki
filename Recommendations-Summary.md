@@ -1,5 +1,5 @@
 # Recommendations to the Open Navigation Surface Working Group (ONSWG) from the sub-working group for BAG coordinate reference system metadata 
-2022-10-20 Final Draft
+2022-10-21
 ## Background
 Historically maps were static products, but the advent of Geographic Information System technology has driven a need for accurate coordinate reference system (CRS) metadata to facilitate display and use of data in concert with other sources. Using data with different CRSs necessitates transformations to display or perform work on the data within the same context. The uncertainty associated with CRS transformations is often not well tracked, leading to ambiguity in the data quality and significant capability shortfall in the Bathymetric Attributed Grid (BAG) as a standard.
 
