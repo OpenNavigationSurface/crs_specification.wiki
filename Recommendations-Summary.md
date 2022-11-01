@@ -56,7 +56,7 @@ While it would be beneficial to validate BAGs written by the BAG library, it is 
 
 [BoundCRS examples from OGC specification](http://docs.opengeospatial.org/is/18-010r7/18-010r7.html#155)
 
-[Example of a BoundCRS as proposed by Coast Survey to deal with NOAA VDatum CRS realizations](https://github.com/OpenNavigationSurface/crs_specification/blob/0065dd634dd1b82c75232b6cd54e6db293972d0a/examples/boundcrs_compound.py#L63)
+[Example of a BoundCRS as proposed by Coast Survey to deal with NOAA VDatum CRS realizations](https://github.com/OpenNavigationSurface/crs_specification/blob/fd73fbadf1106964216ddd8a95cc50a83eb85c4f/examples/boundcrs_compound.py#L112)
 
 ## Recommendations
 - WKT2 is allowed and preferred in the BAG format specification moving forward, but older WKT should continue to be supported for backward compatibility.
